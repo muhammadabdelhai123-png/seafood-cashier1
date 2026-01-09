@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>كاشير مطعم مأكولات بحرية</title>
+    <style>
+        body{
+            font-family: Tahoma, Arial, sans-serif;
+            margin:0;
+            background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            color:#fff;
+        }
+        header{
+            background:#014f86;
+            padding:20px;
+            text-align:center;
+            font-size:26px;
+            font-weight:bold;
+        }
+        img.banner{
+            width:100%;
+            max-height:300px;
+            object-fit:cover;
+        }
+        .container{
+            display:flex;
+            gap:20px;
+            padding:20px;
+        }
+        .menu,.cart{
+            width:50%;
+            background:rgba(255,255,255,0.1);
+            padding:20px;
+            border-radius:15px;
+        }
+        h2,h3{text-align:center;}
+        .item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:rgba(0,0,0,0.2);
+            padding:10px;
+            border-radius:10px;
+            margin-bottom:8px;
+        }
+        button{
+            background:#00b4d8;
+            border:none;
+            padding:6px 14px;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:10px;
+        }
+        th,td{
+            border-bottom:1px solid #ccc;
+            padding:6px;
+            text-align:center;
+        }
+        .total{
+            margin:10px 0;
+            font-size:20px;
+            text-align:center;
+            font-weight:bold;
+        }
+        .pay{
+            width:100%;
+            margin-top:6px;
+            padding:10px;
+            font-size:16px;
+            background:#38b000;
+        }
+        input{padding:6px;margin:4px 0;width:48%;}
+
+       
+        @media print {
+            body * { visibility: hidden; }
+            #bill, #bill *, #total, #discountLine { visibility: visible; }
+            #bill, #discountLine, #total {
+                position: absolute;
+                left: 0;
+                width: 100%;
+            }
+            #discountLine { margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>🐟 Seafood Restaurant Cashier</header>
+
+<img class="banner" src="https://lh3.googleusercontent.com/proxy/MqtvWFR7Sve_spK0TCIl_amwzPaxvI52tnwzfGAtrz-S8WmIVx6FVxngG3mpsqRPU1y8o7VS4IRFfawnzZqnbymArylSa__AcxttPBTSjgEgVYCHAw" alt="مطعم مأكولات بحرية">
+
+<div class="container">
+
+<div class="menu">
+<h2>📋 قائمة الطعام والمشروبات</h2>
+<h3>🐟 مأكولات بحرية</h3>
+<div class="item"><span>جمبري مشوي</span><span>120 ج</span><button onclick="addItem('جمبري مشوي',120)">إضافة</button></div>
+<div class="item"><span>جمبري مقلي</span><span>125 ج</span><button onclick="addItem('جمبري مقلي',125)">إضافة</button></div>
+<div class="item"><span>سمك فيليه</span><span>100 ج</span><button onclick="addItem('سمك فيليه',100)">إضافة</button></div>
+<div class="item"><span>سمك مشوي</span><span>110 ج</span><button onclick="addItem('سمك مشوي',110)">إضافة</button></div>
+<div class="item"><span>سبيط مقلي</span><span>130 ج</span><button onclick="addItem('سبيط مقلي',130)">إضافة</button></div>
+<div class="item"><span>كابوريا</span><span>150 ج</span><button onclick="addItem('كابوريا',150)">إضافة</button></div>
+<div class="item"><span>بلح البحر</span><span>140 ج</span><button onclick="addItem('بلح البحر',140)">إضافة</button></div>
+<div class="item"><span>شوربة سي فود</span><span>60 ج</span><button onclick="addItem('شوربة سي فود',60)">إضافة</button></div>
+
+<h3>🍟 إضافات</h3>
+<div class="item"><span>أرز صيادية</span><span>25 ج</span><button onclick="addItem('أرز صيادية',25)">إضافة</button></div>
+<div class="item"><span>بطاطس مقلية</span><span>20 ج</span><button onclick="addItem('بطاطس مقلية',20)">إضافة</button></div>
+<div class="item"><span>سلطة طحينة</span><span>15 ج</span><button onclick="addItem('سلطة طحينة',15)">إضافة</button></div>
+<div class="item"><span>سلطة خضراء</span><span>15 ج</span><button onclick="addItem('سلطة خضراء',15)">إضافة</button></div>
+
+<h3>🥤 مشروبات</h3>
+<div class="item"><span>مياه</span><span>10 ج</span><button onclick="addItem('مياه',10)">إضافة</button></div>
+<div class="item"><span>بيبسي</span><span>15 ج</span><button onclick="addItem('بيبسي',15)">إضافة</button></div>
+<div class="item"><span>سفن أب</span><span>15 ج</span><button onclick="addItem('سفن أب',15)">إضافة</button></div>
+<div class="item"><span>عصير ليمون</span><span>20 ج</span><button onclick="addItem('عصير ليمون',20)">إضافة</button></div>
+<div class="item"><span>عصير مانجو</span><span>25 ج</span><button onclick="addItem('عصير مانجو',25)">إضافة</button></div>
+<div class="item"><span>شاي</span><span>10 ج</span><button onclick="addItem('شاي',10)">إضافة</button></div>
+<div class="item"><span>قهوة</span><span>15 ج</span><button onclick="addItem('قهوة',15)">إضافة</button></div>
+<div class="item"><span>عصير برتقال</span><span>25 ج</span><button onclick="addItem('عصير برتقال',25)">إضافة</button></div>
+</div>
+
+<div class="cart">
+<h2>🧾 الفاتورة</h2>
+
+<h3>✍️ إضافة صنف يدوي</h3>
+<input id="cName" placeholder="اسم الصنف">
+<input id="cPrice" type="number" placeholder="السعر">
+<button onclick="addCustom()">إضافة</button>
+
+<table>
+<thead><tr><th>الصنف</th><th>السعر</th><th>تعديل / حذف</th></tr></thead>
+<tbody id="bill"></tbody>
+</table>
+
+<div id="discountLine" style="display:none;">خصم: <span id="discountValue"></span> ج</div>
+
+<input id="discount" type="number" placeholder="خصم">
+<button onclick="applyDiscount()">تطبيق الخصم</button>
+
+<div class="total" id="total">الإجمالي: 0 ج</div>
+<button class="pay" onclick="saveInvoice()">💾 حفظ الفاتورة</button>
+<button class="pay" onclick="printInvoice()">🖨️ طباعة الفاتورة</button>
+</div>
+</div>
+
+<script>
+let total = 0;
+let appliedDiscount = 0;
+
+function renderTotal(){
+    document.getElementById('total').innerText = 'الإجمالي: ' + total + ' ج';
+}
+
+function addItem(name, price){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+        <td contenteditable="true">${name}</td>
+        <td contenteditable="true">${price}</td>
+        <td>
+            <button onclick="recalc()">تحديث</button>
+            <button onclick="removeRow(this)">حذف</button>
+        </td>`;
+    document.getElementById('bill').appendChild(tr);
+    total += price;
+    renderTotal();
+}
+
+function removeRow(btn){
+    const row = btn.parentElement.parentElement;
+    const price = parseFloat(row.cells[1].innerText) || 0;
+    total -= price;
+    row.remove();
+    if(total < 0) total = 0;
+    renderTotal();
+}
+
+function addCustom(){
+    const n = document.getElementById('cName').value.trim();
+    const p = parseFloat(document.getElementById('cPrice').value);
+    if(!n || isNaN(p)){
+        alert('من فضلك أدخل اسم الصنف والسعر');
+        return;
+    }
+    addItem(n, p);
+    document.getElementById('cName').value = '';
+    document.getElementById('cPrice').value = '';
+}
+
+function recalc(){
+    total = 0;
+    document.querySelectorAll('#bill tr').forEach(r => {
+        total += parseFloat(r.cells[1].innerText) || 0;
+    });
+    renderTotal();
+}
+
+function applyDiscount(){
+    const d = parseFloat(document.getElementById('discount').value);
+    if(isNaN(d)) return;
+    appliedDiscount = d;
+    total -= d;
+    if(total < 0) total = 0;
+    renderTotal();
+    document.getElementById('discountLine').style.display = 'block';
+    document.getElementById('discountValue').innerText = appliedDiscount;
+}
+
+function saveInvoice(){
+    let text = 'فاتورة مطعم مأكولات بحرية\n----------------\n';
+    document.querySelectorAll('#bill tr').forEach(r => {
+        text += r.cells[0].innerText + ' : ' + r.cells[1].innerText + ' ج\n';
+    });
+    if(appliedDiscount > 0){
+        text += 'خصم: ' + appliedDiscount + ' ج\n';
+    }
+    text += '\nالإجمالي: ' + total + ' ج';
+
+    const blob = new Blob([text], {type:'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'فاتورة.txt';
+    a.click();
+}
+
+function printInvoice(){
+    window.print();
+}
+</script>
+
+</body>
+</html>
